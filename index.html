@@ -425,6 +425,171 @@
                 padding: 20px;
             }
         }
+        
+/* =================================
+   NUEVA IDENTIDAD VISUAL
+   PALETA AZUL
+================================= */
+
+body {
+    background: #192338;
+    color: #D9E1F1;
+}
+
+.background {
+    background:
+        radial-gradient(circle at top, #31487A 0%, transparent 55%),
+        linear-gradient(135deg, #192338, #1E2E4F);
+}
+
+/* PANTALLA PIN */
+
+.login-card {
+    background: #1E2E4F;
+    border: 1px solid #31487A;
+    box-shadow: 0 15px 40px #10182780;
+}
+
+.login-card h1 {
+    color: #8FB3E2;
+}
+
+.login-card p,
+.login-message {
+    color: #D9E1F1;
+}
+
+.pin-dot {
+    background: #31487A;
+}
+
+.pin-dot.active {
+    background: #8FB3E2;
+}
+
+.key {
+    background: #31487A;
+    border: 1px solid #8FB3E2;
+    color: #D9E1F1;
+}
+
+/* ACCESO CONCEDIDO */
+
+#success {
+    background: #192338;
+}
+
+.success-content h1 {
+    color: #8FB3E2;
+}
+
+.success-content p {
+    color: #D9E1F1;
+}
+
+/* ENCABEZADO */
+
+.header h1,
+.birthday-title {
+    color: #8FB3E2;
+    -webkit-text-stroke: 1px #D9E1F1;
+    text-shadow:
+        3px 3px 0 #31487A,
+        5px 5px 0 #192338;
+}
+
+.header p,
+.birthday-subtitle {
+    color: #D9E1F1;
+}
+
+/* TARJETAS DEL MENU */
+
+.menu-card {
+    background: #1E2E4F;
+    border: 1px solid #31487A;
+    color: #8FB3E2;
+    box-shadow: 0 8px 25px #10182755;
+}
+
+.menu-card h2 {
+    color: #D9E1F1;
+}
+
+.menu-card p {
+    color: #8FB3E2;
+}
+
+/* SECCIONES */
+
+.section {
+    background: #1E2E4F;
+    border: 1px solid #31487A;
+    color: #D9E1F1;
+}
+
+.section h2 {
+    color: #8FB3E2;
+}
+
+.section-description {
+    color: #D9E1F1;
+}
+
+/* BOTONES */
+
+.back-button {
+    background: #31487A;
+    color: #D9E1F1;
+}
+
+.upload-button {
+    background: #31487A;
+    color: white;
+}
+
+/* GALERIA */
+
+.photo-card {
+    background: #31487A;
+}
+
+.photo-card p {
+    color: #D9E1F1;
+}
+
+/* CARTA */
+
+.letter-paper {
+    background: #D9E1F1;
+    color: #192338;
+    border: 1px solid #8FB3E2;
+}
+
+.letter-paper h3 {
+    color: #31487A;
+}
+
+/* MUSICA */
+
+.music-box {
+    background: #31487A;
+}
+
+.music-box h3 {
+    color: #D9E1F1;
+}
+
+.music-placeholder {
+    color: #D9E1F1;
+}
+
+/* PIE DE PAGINA */
+
+footer {
+    color: #8FB3E2 !important;
+}
+
     </style>
 </head>
 
@@ -913,9 +1078,7 @@
         player.loading = "lazy";
 
         document.getElementById("spotifyPlayer").replaceChildren(player);
-
     }
-
 </script>
 
 </body>
