@@ -590,6 +590,59 @@ footer {
     color: #8FB3E2 !important;
 }
 
+/* =================================
+   ANIMACIONES DE BOTONES
+================================= */
+
+button,
+.menu-card,
+.upload-button {
+    transition:
+        transform 0.2s ease,
+        background 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+/* EFECTO AL PASAR EL CURSOR */
+
+.key:hover,
+.back-button:hover {
+    background: #8FB3E2;
+    color: #192338;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px #8FB3E255;
+}
+
+.menu-card:hover {
+    background: #31487A;
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 12px 25px #10182780;
+    border-color: #8FB3E2;
+}
+
+.upload-button:hover {
+    background: #8FB3E2;
+    color: #192338;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px #8FB3E255;
+}
+
+/* EFECTO AL HACER CLIC */
+
+button:active,
+.menu-card:active,
+.upload-button:active {
+    transform: scale(0.94);
+    box-shadow: 0 2px 8px #10182766;
+}
+
+/* FOCO DE TECLADO */
+
+button:focus-visible,
+.menu-card:focus-visible {
+    outline: 2px solid #8FB3E2;
+    outline-offset: 4px;
+}
     </style>
 </head>
 
