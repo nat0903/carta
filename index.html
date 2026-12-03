@@ -4,9 +4,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy birthday My cute boy♡</title>
+
+    <title>Happy birthday My cute boy ♡</title>
+
+    <!-- TIPOGRAFIAS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Titan+One&display=swap" rel="stylesheet">
 
     <style>
+
+        /* =====================================
+           1. CONFIGURACION GENERAL
+        ===================================== */
+
+        :root {
+            --oxford: #192338;
+            --space: #1E2E4F;
+            --blue: #31487A;
+            --jordy: #8FB3E2;
+            --lavender: #D9E1F1;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -14,27 +33,46 @@
         }
 
         body {
-            background: #eaf2fc;
-            color: #385675;
+            background: var(--oxford);
+            color: var(--lavender);
             font-family: Georgia, serif;
             min-height: 100vh;
         }
 
         button {
-            font-family: inherit;
+            font-family: Georgia, serif;
             cursor: pointer;
         }
 
-        /* FONDO */
+        button:focus-visible,
+        label:focus-visible {
+            outline: 2px solid var(--jordy);
+            outline-offset: 4px;
+        }
+
+        /* =====================================
+           2. FONDO
+        ===================================== */
 
         .background {
             min-height: 100vh;
+
             background:
-                radial-gradient(circle at top left, #ffffff, transparent 50%),
-                linear-gradient(135deg, #eaf2fc, #d8e8f8);
+                radial-gradient(
+                    circle at 50% 0%,
+                    #31487A 0%,
+                    transparent 50%
+                ),
+                linear-gradient(
+                    135deg,
+                    var(--oxford),
+                    var(--space)
+                );
         }
 
-        /* PANTALLA DE PIN */
+        /* =====================================
+           3. PANTALLA PIN
+        ===================================== */
 
         #login {
             min-height: 100vh;
@@ -45,50 +83,61 @@
         }
 
         .login-card {
-            background: rgba(255,255,255,0.85);
+            background: rgba(30, 46, 79, 0.95);
             width: 100%;
-            max-width: 370px;
+            max-width: 390px;
             padding: 40px 30px;
-            border-radius: 22px;
+            border-radius: 24px;
             text-align: center;
-            box-shadow: 0 12px 35px #7696b522;
-            border: 1px solid white;
+
+            border: 1px solid #8FB3E244;
+
+            box-shadow:
+                0 20px 50px #10182780,
+                inset 0 1px 0 #D9E1F122;
+
+            animation: appear 0.8s ease;
         }
 
         .lock {
-            font-size: 42px;
+            font-size: 45px;
+            color: var(--jordy);
             margin-bottom: 15px;
         }
 
         .login-card h1 {
             font-size: 25px;
             font-weight: normal;
-            margin-bottom: 10px;
+            color: var(--jordy);
+            margin-bottom: 12px;
         }
 
         .login-card p {
-            color: #819bb5;
+            color: var(--lavender);
             font-size: 14px;
-            margin-bottom: 25px;
+            margin-bottom: 27px;
         }
 
         .pin-display {
             display: flex;
             justify-content: center;
-            gap: 14px;
-            margin-bottom: 25px;
+            gap: 17px;
+            margin-bottom: 27px;
         }
 
         .pin-dot {
-            width: 13px;
-            height: 13px;
+            width: 14px;
+            height: 14px;
             border-radius: 50%;
-            background: #d8e5f3;
-            transition: 0.2s;
+            background: #31487A;
+            border: 1px solid var(--jordy);
+            transition: 0.25s;
         }
 
         .pin-dot.active {
-            background: #628bb5;
+            background: var(--jordy);
+            box-shadow: 0 0 13px #8FB3E299;
+            transform: scale(1.15);
         }
 
         .keypad {
@@ -98,34 +147,31 @@
         }
 
         .key {
-            background: #edf4fc;
-            border: 1px solid #dce9f6;
-            border-radius: 12px;
+            background: var(--blue);
+            border: 1px solid #8FB3E255;
+            border-radius: 13px;
             padding: 15px;
             font-size: 19px;
-            color: #42678d;
+            color: var(--lavender);
             transition: 0.2s;
         }
 
-        .key:hover {
-            background: #d8e9fa;
-            transform: translateY(-2px);
-        }
-
         .login-message {
-            min-height: 22px;
+            min-height: 25px;
             font-size: 13px;
-            margin-top: 18px;
-            color: #648bb5;
+            margin-top: 20px;
+            color: var(--jordy);
         }
 
-        /* ACCESO CONCEDIDO */
+        /* =====================================
+           4. ACCESO CONCEDIDO
+        ===================================== */
 
         #success {
             display: none;
             position: fixed;
             inset: 0;
-            background: #eaf2fc;
+            background: var(--oxford);
             z-index: 10;
             justify-content: center;
             align-items: center;
@@ -134,111 +180,137 @@
         }
 
         .success-content {
-            animation: appear 1s ease;
+            animation: appear 0.9s ease;
         }
 
         .success-content h1 {
-            color: #527fa9;
-            font-size: 27px;
+            font-size: 28px;
             font-weight: normal;
-            margin: 15px 0;
+            color: var(--jordy);
+            margin: 20px 0;
         }
 
         .success-content p {
-            color: #809bb7;
+            color: var(--lavender);
         }
 
         .check {
-            font-size: 55px;
+            font-size: 65px;
+            color: var(--jordy);
+            animation: heartbeat 1.3s infinite;
         }
 
-        /* CONTENIDO PRINCIPAL */
+        /* =====================================
+           5. CONTENIDO PRINCIPAL
+        ===================================== */
 
         #main {
             display: none;
             min-height: 100vh;
-            padding: 35px 18px;
+            padding: 35px 20px;
         }
 
         .page-container {
-            max-width: 850px;
+            max-width: 1050px;
             margin: auto;
         }
 
         .header {
             text-align: center;
-            margin: 25px 0 40px;
+            margin: 30px 0 45px;
+            animation: appear 1s ease;
         }
 
-        .header h1 {
-            font-size: 34px;
+        /* DISPLAY: TITULO PRINCIPAL */
+
+        .birthday-title {
+            font-family: 'Titan One', cursive;
+            font-size: clamp(36px, 6vw, 70px);
             font-weight: normal;
-            color: #50799f;
-            margin-bottom: 12px;
+            line-height: 1.3;
+            letter-spacing: 1px;
+
+            color: var(--jordy);
+
+            -webkit-text-stroke: 1px var(--lavender);
+
+            text-shadow:
+                3px 3px 0 var(--blue),
+                6px 6px 0 var(--oxford);
+
+            margin-bottom: 20px;
         }
 
-        .header p {
-            color: #849db6;
-            font-size: 14px;
+        /* SERIF: SUBTITULO */
+
+        .birthday-subtitle {
+            font-family: Georgia, serif;
+            color: var(--lavender);
+            font-size: 16px;
+            line-height: 1.8;
         }
 
-        /* TARJETAS DEL MENU */
+        /* =====================================
+           6. TARJETAS DEL MENU
+        ===================================== */
 
         .menu {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 17px;
+            gap: 20px;
         }
 
         .menu-card {
-            background: rgba(255,255,255,0.9);
-            border: 1px solid white;
-            border-radius: 17px;
-            padding: 25px 15px;
+            background: var(--space);
+            border: 1px solid #8FB3E244;
+            border-radius: 20px;
+            padding: 32px 18px;
             text-align: center;
-            color: #52799f;
+            color: var(--lavender);
+            box-shadow: 0 8px 25px #10182755;
             transition: 0.3s;
-            box-shadow: 0 6px 20px #7899b51a;
-        }
-
-        .menu-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px #7899b533;
         }
 
         .menu-icon {
-            font-size: 38px;
-            margin-bottom: 15px;
+            font-size: 42px;
+            color: var(--jordy);
+            margin-bottom: 18px;
         }
 
         .menu-card h2 {
-            font-size: 18px;
+            font-size: 19px;
             font-weight: normal;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
+            color: var(--lavender);
         }
 
         .menu-card p {
-            font-size: 12px;
-            color: #91a6bc;
-            line-height: 1.6;
+            font-size: 13px;
+            color: var(--jordy);
+            line-height: 1.7;
         }
 
-        /* SECCIONES */
+        /* =====================================
+           7. SECCIONES
+        ===================================== */
 
         .section {
             display: none;
-            background: rgba(255,255,255,0.9);
-            padding: 30px;
-            border-radius: 20px;
+            background: var(--space);
+            padding: 32px;
+            border-radius: 22px;
             margin-top: 25px;
-            border: 1px solid white;
-            box-shadow: 0 8px 25px #7899b51a;
+
+            border: 1px solid #8FB3E244;
+
+            box-shadow: 0 10px 30px #10182755;
+
             animation: appear 0.5s ease;
         }
 
         .section h2 {
-            color: #52799f;
-            font-size: 25px;
+            color: var(--jordy);
+            font-size: 27px;
             font-weight: normal;
             text-align: center;
             margin-bottom: 15px;
@@ -246,40 +318,44 @@
 
         .section-description {
             text-align: center;
-            color: #91a6bc;
+            color: var(--lavender);
             font-size: 14px;
-            margin-bottom: 25px;
+            margin-bottom: 28px;
+            line-height: 1.8;
         }
+
+        /* =====================================
+           8. BOTON VOLVER
+        ===================================== */
 
         .back-button {
-            background: #e6f0fa;
-            border: none;
-            color: #52799f;
-            padding: 10px 18px;
-            border-radius: 9px;
-            margin-bottom: 22px;
+            background: var(--blue);
+            border: 1px solid #8FB3E244;
+            color: var(--lavender);
+            padding: 11px 19px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            font-size: 14px;
         }
 
-        .back-button:hover {
-            background: #d6e7f8;
-        }
-
-        /* GALERIA */
+        /* =====================================
+           9. GALERIA DE FOTOGRAFIAS
+        ===================================== */
 
         .upload-button {
             display: block;
             width: fit-content;
-            margin: 0 auto 25px;
-            background: #7ea4cc;
-            color: white;
-            padding: 12px 20px;
-            border-radius: 10px;
-            font-size: 14px;
-            cursor: pointer;
-        }
+            margin: 0 auto 28px;
 
-        .upload-button:hover {
-            background: #5f8bb9;
+            background: var(--blue);
+            color: var(--lavender);
+
+            padding: 13px 22px;
+            border-radius: 11px;
+            border: 1px solid #8FB3E255;
+
+            font-size: 14px;
+            transition: 0.25s;
         }
 
         #photoInput {
@@ -288,14 +364,15 @@
 
         .gallery {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 17px;
         }
 
         .photo-card {
-            background: #f0f5fb;
-            padding: 10px;
-            border-radius: 12px;
+            background: var(--blue);
+            padding: 11px;
+            border-radius: 14px;
+            border: 1px solid #8FB3E233;
             overflow: hidden;
         }
 
@@ -303,77 +380,92 @@
             width: 100%;
             aspect-ratio: 1 / 1;
             object-fit: cover;
-            border-radius: 8px;
+            border-radius: 9px;
+            display: block;
         }
 
         .photo-card p {
             text-align: center;
             font-size: 12px;
-            color: #7795b2;
-            padding: 8px 0 2px;
+            color: var(--lavender);
+            padding: 10px 3px 3px;
+            overflow-wrap: anywhere;
         }
 
         .empty-gallery {
             text-align: center;
-            color: #9aafc3;
-            padding: 30px 10px;
+            color: var(--jordy);
+            padding: 35px 10px;
             grid-column: 1 / -1;
-            line-height: 1.8;
+            line-height: 2;
         }
 
-        /* CARTA */
+        /* =====================================
+           10. CARTA
+        ===================================== */
 
         .letter-paper {
-            background: #f4f8fd;
-            padding: 30px;
-            border-radius: 12px;
-            border: 1px solid #dce8f5;
+            background: var(--lavender);
+            padding: 35px;
+            border-radius: 15px;
+            border: 1px solid var(--jordy);
+
             line-height: 2;
-            color: #526e89;
-            font-size: 15px;
+            color: var(--oxford);
+            font-size: 16px;
+
+            box-shadow: 0 8px 25px #10182733;
         }
 
         .letter-paper h3 {
             text-align: center;
-            color: #6088b0;
-            font-size: 22px;
+            color: var(--blue);
+            font-size: 24px;
             font-weight: normal;
-            margin-bottom: 25px;
+            margin-bottom: 27px;
         }
 
         .letter-paper p {
-            margin-bottom: 17px;
+            margin-bottom: 18px;
             white-space: pre-wrap;
         }
 
         .signature {
             text-align: right;
             font-style: italic;
-            margin-top: 30px;
+            margin-top: 35px;
         }
 
-        /* MENSAJE Y MUSICA */
+        /* =====================================
+           11. MENSAJE Y MUSICA
+        ===================================== */
 
         .message-box {
             text-align: center;
             padding: 15px;
-            line-height: 2;
-            color: #6684a1;
-            font-size: 15px;
+            line-height: 2.1;
+            color: var(--lavender);
+            font-size: 16px;
+        }
+
+        .message-box p {
+            margin-bottom: 18px;
         }
 
         .music-box {
-            background: #edf4fc;
-            border-radius: 15px;
-            padding: 18px;
-            margin-top: 25px;
+            background: var(--blue);
+            border: 1px solid #8FB3E244;
+            border-radius: 17px;
+            padding: 22px;
+            margin-top: 28px;
             text-align: center;
         }
 
         .music-box h3 {
             font-weight: normal;
-            color: #52799f;
-            margin-bottom: 12px;
+            color: var(--lavender);
+            margin-bottom: 18px;
+            font-size: 19px;
         }
 
         .spotify-frame {
@@ -384,265 +476,162 @@
         }
 
         .music-placeholder {
-            color: #91a6bc;
+            color: var(--lavender);
             font-size: 13px;
-            line-height: 1.8;
+            line-height: 1.9;
         }
 
-        /* ANIMACIONES */
+        /* =====================================
+           12. FOOTER
+        ===================================== */
+
+        footer {
+            text-align: center;
+            margin-top: 45px;
+            padding-bottom: 15px;
+            color: var(--jordy);
+            font-size: 13px;
+        }
+
+        /* =====================================
+           13. ANIMACIONES
+        ===================================== */
 
         @keyframes appear {
             from {
                 opacity: 0;
-                transform: translateY(15px);
+                transform: translateY(18px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
             }
         }
 
-        /* CELULARES */
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
 
-        @media (max-width: 600px) {
+            50% {
+                transform: scale(1.12);
+            }
+        }
+
+        /* =====================================
+           14. EFECTOS DE INTERACCION
+        ===================================== */
+
+        button,
+        .upload-button {
+            -webkit-tap-highlight-color: transparent;
+            transition:
+                transform 0.22s ease,
+                background 0.25s ease,
+                color 0.25s ease,
+                box-shadow 0.25s ease,
+                border-color 0.25s ease;
+        }
+
+        .key:hover,
+        .back-button:hover {
+            background: var(--jordy);
+            color: var(--oxford);
+            transform: translateY(-3px);
+
+            box-shadow: 0 6px 18px #8FB3E255;
+        }
+
+        .menu-card:hover {
+            background: var(--blue);
+            transform: translateY(-7px) scale(1.02);
+
+            border-color: var(--jordy);
+
+            box-shadow: 0 15px 30px #10182788;
+        }
+
+        .upload-button:hover {
+            background: var(--jordy);
+            color: var(--oxford);
+            transform: translateY(-3px);
+
+            box-shadow: 0 6px 18px #8FB3E255;
+        }
+
+        button:active,
+        .upload-button:active {
+            transform: scale(0.94);
+            box-shadow: 0 2px 8px #10182766;
+        }
+
+        /* =====================================
+           15. RESPONSIVE: CELULARES
+        ===================================== */
+
+        @media (max-width: 700px) {
+
+            #main {
+                padding: 25px 15px;
+            }
+
+            .birthday-title {
+                font-size: clamp(32px, 9vw, 52px);
+            }
+
             .menu {
                 grid-template-columns: 1fr;
+                gap: 14px;
             }
 
             .menu-card {
-                padding: 20px;
+                padding: 24px 18px;
             }
 
-            .header h1 {
-                font-size: 27px;
+            .menu-icon {
+                font-size: 35px;
+                margin-bottom: 10px;
+            }
+
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
             }
 
             .section {
-                padding: 20px;
+                padding: 22px 17px;
             }
 
             .letter-paper {
-                padding: 20px;
+                padding: 22px 18px;
+                font-size: 15px;
+            }
+
+        }
+
+        @media (max-width: 380px) {
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .login-card {
+                padding: 32px 20px;
+            }
+
+        }
+
+        /* RESPETAR PREFERENCIAS DE MOVIMIENTO */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
             }
         }
-        
-/* =================================
-   NUEVA IDENTIDAD VISUAL
-   PALETA AZUL
-================================= */
 
-body {
-    background: #192338;
-    color: #D9E1F1;
-}
-
-.background {
-    background:
-        radial-gradient(circle at top, #31487A 0%, transparent 55%),
-        linear-gradient(135deg, #192338, #1E2E4F);
-}
-
-/* PANTALLA PIN */
-
-.login-card {
-    background: #1E2E4F;
-    border: 1px solid #31487A;
-    box-shadow: 0 15px 40px #10182780;
-}
-
-.login-card h1 {
-    color: #8FB3E2;
-}
-
-.login-card p,
-.login-message {
-    color: #D9E1F1;
-}
-
-.pin-dot {
-    background: #31487A;
-}
-
-.pin-dot.active {
-    background: #8FB3E2;
-}
-
-.key {
-    background: #31487A;
-    border: 1px solid #8FB3E2;
-    color: #D9E1F1;
-}
-
-/* ACCESO CONCEDIDO */
-
-#success {
-    background: #192338;
-}
-
-.success-content h1 {
-    color: #8FB3E2;
-}
-
-.success-content p {
-    color: #D9E1F1;
-}
-
-/* ENCABEZADO */
-
-.header h1,
-.birthday-title {
-    color: #8FB3E2;
-    -webkit-text-stroke: 1px #D9E1F1;
-    text-shadow:
-        3px 3px 0 #31487A,
-        5px 5px 0 #192338;
-}
-
-.header p,
-.birthday-subtitle {
-    color: #D9E1F1;
-}
-
-/* TARJETAS DEL MENU */
-
-.menu-card {
-    background: #1E2E4F;
-    border: 1px solid #31487A;
-    color: #8FB3E2;
-    box-shadow: 0 8px 25px #10182755;
-}
-
-.menu-card h2 {
-    color: #D9E1F1;
-}
-
-.menu-card p {
-    color: #8FB3E2;
-}
-
-/* SECCIONES */
-
-.section {
-    background: #1E2E4F;
-    border: 1px solid #31487A;
-    color: #D9E1F1;
-}
-
-.section h2 {
-    color: #8FB3E2;
-}
-
-.section-description {
-    color: #D9E1F1;
-}
-
-/* BOTONES */
-
-.back-button {
-    background: #31487A;
-    color: #D9E1F1;
-}
-
-.upload-button {
-    background: #31487A;
-    color: white;
-}
-
-/* GALERIA */
-
-.photo-card {
-    background: #31487A;
-}
-
-.photo-card p {
-    color: #D9E1F1;
-}
-
-/* CARTA */
-
-.letter-paper {
-    background: #D9E1F1;
-    color: #192338;
-    border: 1px solid #8FB3E2;
-}
-
-.letter-paper h3 {
-    color: #31487A;
-}
-
-/* MUSICA */
-
-.music-box {
-    background: #31487A;
-}
-
-.music-box h3 {
-    color: #D9E1F1;
-}
-
-.music-placeholder {
-    color: #D9E1F1;
-}
-
-/* PIE DE PAGINA */
-
-footer {
-    color: #8FB3E2 !important;
-}
-
-/* =================================
-   ANIMACIONES DE BOTONES
-================================= */
-
-button,
-.menu-card,
-.upload-button {
-    transition:
-        transform 0.2s ease,
-        background 0.25s ease,
-        box-shadow 0.25s ease;
-}
-
-/* EFECTO AL PASAR EL CURSOR */
-
-.key:hover,
-.back-button:hover {
-    background: #8FB3E2;
-    color: #192338;
-    transform: translateY(-3px);
-    box-shadow: 0 5px 15px #8FB3E255;
-}
-
-.menu-card:hover {
-    background: #31487A;
-    transform: translateY(-6px) scale(1.02);
-    box-shadow: 0 12px 25px #10182780;
-    border-color: #8FB3E2;
-}
-
-.upload-button:hover {
-    background: #8FB3E2;
-    color: #192338;
-    transform: translateY(-3px);
-    box-shadow: 0 6px 18px #8FB3E255;
-}
-
-/* EFECTO AL HACER CLIC */
-
-button:active,
-.menu-card:active,
-.upload-button:active {
-    transform: scale(0.94);
-    box-shadow: 0 2px 8px #10182766;
-}
-
-/* FOCO DE TECLADO */
-
-button:focus-visible,
-.menu-card:focus-visible {
-    outline: 2px solid #8FB3E2;
-    outline-offset: 4px;
-}
     </style>
 </head>
 
@@ -650,7 +639,9 @@ button:focus-visible,
 
 <div class="background">
 
-    <!-- 1. PANTALLA DE ACCESO -->
+    <!-- =====================================
+         1. PANTALLA DE ACCESO
+    ====================================== -->
 
     <div id="login">
 
@@ -663,29 +654,36 @@ button:focus-visible,
             <p>Ingresa el código para continuar.</p>
 
             <div class="pin-display">
+
                 <span class="pin-dot"></span>
                 <span class="pin-dot"></span>
                 <span class="pin-dot"></span>
                 <span class="pin-dot"></span>
+
             </div>
 
             <div class="keypad">
+
                 <button class="key" onclick="addNumber('1')">1</button>
                 <button class="key" onclick="addNumber('2')">2</button>
                 <button class="key" onclick="addNumber('3')">3</button>
+
                 <button class="key" onclick="addNumber('4')">4</button>
                 <button class="key" onclick="addNumber('5')">5</button>
                 <button class="key" onclick="addNumber('6')">6</button>
+
                 <button class="key" onclick="addNumber('7')">7</button>
                 <button class="key" onclick="addNumber('8')">8</button>
                 <button class="key" onclick="addNumber('9')">9</button>
+
                 <button class="key" onclick="clearPin()">C</button>
                 <button class="key" onclick="addNumber('0')">0</button>
                 <button class="key" onclick="deleteNumber()">⌫</button>
+
             </div>
 
             <div class="login-message" id="loginMessage">
-                Este lugar fue hecho especialmente para ti.
+                Este lugar fue hecho especialmente para ti ♡
             </div>
 
         </div>
@@ -693,7 +691,9 @@ button:focus-visible,
     </div>
 
 
-    <!-- 2. ACCESO CONCEDIDO -->
+    <!-- =====================================
+         2. ACCESO CONCEDIDO
+    ====================================== -->
 
     <div id="success">
 
@@ -710,7 +710,9 @@ button:focus-visible,
     </div>
 
 
-    <!-- 3. PAGINA PRINCIPAL -->
+    <!-- =====================================
+         3. PAGINA PRINCIPAL
+    ====================================== -->
 
     <main id="main">
 
@@ -718,20 +720,24 @@ button:focus-visible,
 
             <header class="header">
 
-                <h1>A little place for us ♡</h1>
+                <h1 class="birthday-title">
+                    FELIZ CUMPLEAÑOS<br>
+                    MI NIÑO ♡
+                </h1>
 
-                <p>
-                    Hay algunas cosas que quiero compartir contigo.
+                <p class="birthday-subtitle">
+                    Hoy es un día especial, y preparé algo para ti.
                 </p>
 
             </header>
 
 
-            <!-- MENU -->
+            <!-- MENU PRINCIPAL -->
 
             <div class="menu" id="menu">
 
-                <button class="menu-card" onclick="showSection('memories')">
+                <button class="menu-card"
+                    onclick="showSection('memories')">
 
                     <div class="menu-icon">♡</div>
 
@@ -745,7 +751,8 @@ button:focus-visible,
                 </button>
 
 
-                <button class="menu-card" onclick="showSection('letter')">
+                <button class="menu-card"
+                    onclick="showSection('letter')">
 
                     <div class="menu-icon">✉</div>
 
@@ -759,7 +766,8 @@ button:focus-visible,
                 </button>
 
 
-                <button class="menu-card" onclick="showSection('message')">
+                <button class="menu-card"
+                    onclick="showSection('message')">
 
                     <div class="menu-icon">♫</div>
 
@@ -775,7 +783,9 @@ button:focus-visible,
             </div>
 
 
-            <!-- SECCION 1: RECUERDOS -->
+            <!-- =================================
+                 SECCION 1: RECUERDOS
+            ================================== -->
 
             <section class="section" id="memories">
 
@@ -812,7 +822,9 @@ button:focus-visible,
             </section>
 
 
-            <!-- SECCION 2: CARTA -->
+            <!-- =================================
+                 SECCION 2: CARTA
+            ================================== -->
 
             <section class="section" id="letter">
 
@@ -861,7 +873,9 @@ button:focus-visible,
             </section>
 
 
-            <!-- SECCION 3: MENSAJE Y MUSICA -->
+            <!-- =================================
+                 SECCION 3: MENSAJE Y MUSICA
+            ================================== -->
 
             <section class="section" id="message">
 
@@ -899,14 +913,12 @@ button:focus-visible,
 
                     <h3>Una canción para ti ♡</h3>
 
-                    <!-- EL REPRODUCTOR APARECERA AQUI -->
-
                     <div id="spotifyPlayer">
 
                         <p class="music-placeholder">
                             Aquí aparecerá nuestra canción.
                             <br>
-                            Agrega el enlace de Spotify en el código.
+                            Pronto podrás escucharla aquí ♡
                         </p>
 
                     </div>
@@ -915,11 +927,9 @@ button:focus-visible,
 
             </section>
 
-            <footer style="text-align:center; margin-top:40px;
-                color:#91a6bc; font-size:12px;">
 
+            <footer>
                 Hecho con cariño ♡
-
             </footer>
 
         </div>
@@ -929,16 +939,20 @@ button:focus-visible,
 </div>
 
 
+<!-- =========================================
+     4. JAVASCRIPT
+========================================= -->
+
 <script>
 
-    // CONFIGURACION
+    // CONFIGURACION DEL PIN
 
     const correctPin = "2906";
 
     let enteredPin = "";
 
 
-    // SISTEMA DE PIN
+    // ACTUALIZAR LOS PUNTOS
 
     function updateDots() {
 
@@ -956,6 +970,8 @@ button:focus-visible,
     }
 
 
+    // AGREGAR NUMEROS
+
     function addNumber(number) {
 
         if (enteredPin.length >= 4) return;
@@ -971,6 +987,8 @@ button:focus-visible,
     }
 
 
+    // BORRAR TODO
+
     function clearPin() {
 
         enteredPin = "";
@@ -983,6 +1001,8 @@ button:focus-visible,
     }
 
 
+    // BORRAR UN NUMERO
+
     function deleteNumber() {
 
         enteredPin = enteredPin.slice(0, -1);
@@ -991,6 +1011,8 @@ button:focus-visible,
 
     }
 
+
+    // COMPROBAR EL PIN
 
     function checkPin() {
 
@@ -1006,13 +1028,18 @@ button:focus-visible,
 
                 document.getElementById("success").style.display = "none";
 
-                document.getElementById("main").style.display = "block";
+                const main = document.getElementById("main");
+
+                main.style.display = "block";
+
+                main.style.animation = "appear 0.8s ease";
 
             }, 2200);
 
         } else {
 
-            message.textContent = "Código incorrecto. Inténtalo otra vez.";
+            message.textContent =
+                "Código incorrecto. Inténtalo otra vez.";
 
             enteredPin = "";
 
@@ -1023,7 +1050,7 @@ button:focus-visible,
     }
 
 
-    // CAMBIO DE SECCIONES
+    // CAMBIAR DE SECCION
 
     function showSection(sectionName) {
 
@@ -1035,7 +1062,17 @@ button:focus-visible,
 
         });
 
-        document.getElementById(sectionName).style.display = "block";
+        const selectedSection = document.getElementById(sectionName);
+
+        if (!selectedSection) return;
+
+        selectedSection.style.display = "block";
+
+        selectedSection.style.animation = "none";
+
+        requestAnimationFrame(() => {
+            selectedSection.style.animation = "appear 0.5s ease";
+        });
 
         window.scrollTo({
             top: 0,
@@ -1044,6 +1081,8 @@ button:focus-visible,
 
     }
 
+
+    // VOLVER AL MENU
 
     function goBack() {
 
@@ -1063,7 +1102,9 @@ button:focus-visible,
     }
 
 
-    // SUBIR FOTOGRAFIAS DESDE LA PC
+    // =====================================
+    // FOTOGRAFIAS
+    // =====================================
 
     const photoInput = document.getElementById("photoInput");
 
@@ -1110,10 +1151,14 @@ button:focus-visible,
     });
 
 
+    // =====================================
     // SPOTIFY
+    // =====================================
 
-    // Cuando tengas tu canción, pega aquí su enlace Embed.
-    // Ejemplo: https://open.spotify.com/embed/track/ID_DE_LA_CANCION
+    // Pega aquí el enlace EMBED de tu canción.
+    //
+    // Ejemplo:
+    // https://open.spotify.com/embed/track/ID_DE_LA_CANCION
 
     const spotifyEmbed = "";
 
@@ -1125,13 +1170,17 @@ button:focus-visible,
 
         player.className = "spotify-frame";
 
+        player.title = "Reproductor de Spotify";
+
         player.allow =
             "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
 
         player.loading = "lazy";
 
         document.getElementById("spotifyPlayer").replaceChildren(player);
+
     }
+
 </script>
 
 </body>
