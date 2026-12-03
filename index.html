@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -14,42 +15,45 @@
 
     <style>
 
-       /* =====================================
-   1. CONFIGURACIÓN GENERAL
-===================================== */
+        /* =====================================
+           1. CONFIGURACION GENERAL
+        ===================================== */
 
-:root {
-    --oxford: #192338;
-    --space: #1E2E4F;
-    --blue: #31487A;
-    --jordy: #8FB3E2;
-    --lavender: #D9E1F1;
-}
+        :root {
+            --oxford: #192338;
+            --space: #1E2E4F;
+            --blue: #31487A;
+            --jordy: #8FB3E2;
+            --lavender: #D9E1F1;
+            --white: #FFFFFF;
+            --soft-blue: #EEF3FC;
+        }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-body {
-    background: var(--lavender);
-    color: var(--oxford);
-    font-family: Georgia, serif;
-    min-height: 100vh;
-}
+        body {
+            background: var(--lavender);
+            color: var(--oxford);
+            font-family: Georgia, serif;
+            min-height: 100vh;
+        }
 
-button {
-    font-family: Georgia, serif;
-    color: var(--oxford);
-    cursor: pointer;
-}
+        button {
+            font-family: Georgia, serif;
+            color: var(--oxford);
+            cursor: pointer;
+        }
 
-button:focus-visible,
-label:focus-visible {
-    outline: 2px solid var(--blue);
-    outline-offset: 4px;
-}
+        button:focus-visible,
+        label:focus-visible {
+            outline: 2px solid var(--blue);
+            outline-offset: 4px;
+        }
+
         /* =====================================
            2. FONDO
         ===================================== */
@@ -60,13 +64,13 @@ label:focus-visible {
             background:
                 radial-gradient(
                     circle at 50% 0%,
-                    #31487A 0%,
-                    transparent 50%
+                    #FFFFFF 0%,
+                    transparent 65%
                 ),
                 linear-gradient(
                     135deg,
-                    var(--oxford),
-                    var(--space)
+                    #D9E1F1,
+                    #EEF3FC
                 );
         }
 
@@ -83,37 +87,37 @@ label:focus-visible {
         }
 
         .login-card {
-            background: rgba(30, 46, 79, 0.95);
+            background: rgba(255, 255, 255, 0.92);
             width: 100%;
             max-width: 390px;
             padding: 40px 30px;
             border-radius: 24px;
             text-align: center;
 
-            border: 1px solid #8FB3E244;
+            border: 1px solid #8FB3E288;
 
             box-shadow:
-                0 20px 50px #10182780,
-                inset 0 1px 0 #D9E1F122;
+                0 20px 50px #19233818,
+                inset 0 1px 0 #FFFFFF;
 
             animation: appear 0.8s ease;
         }
 
         .lock {
             font-size: 45px;
-            color: var(--jordy);
+            color: var(--blue);
             margin-bottom: 15px;
         }
 
         .login-card h1 {
             font-size: 25px;
             font-weight: normal;
-            color: var(--jordy);
+            color: var(--oxford);
             margin-bottom: 12px;
         }
 
         .login-card p {
-            color: var(--lavender);
+            color: var(--space);
             font-size: 14px;
             margin-bottom: 27px;
         }
@@ -129,14 +133,14 @@ label:focus-visible {
             width: 14px;
             height: 14px;
             border-radius: 50%;
-            background: #31487A;
-            border: 1px solid var(--jordy);
+            background: var(--lavender);
+            border: 1px solid var(--blue);
             transition: 0.25s;
         }
 
         .pin-dot.active {
-            background: var(--jordy);
-            box-shadow: 0 0 13px #8FB3E299;
+            background: var(--blue);
+            box-shadow: 0 0 13px #31487A55;
             transform: scale(1.15);
         }
 
@@ -147,12 +151,12 @@ label:focus-visible {
         }
 
         .key {
-            background: var(--blue);
-            border: 1px solid #8FB3E255;
+            background: var(--soft-blue);
+            border: 1px solid #8FB3E2;
             border-radius: 13px;
             padding: 15px;
             font-size: 19px;
-            color: var(--lavender);
+            color: var(--oxford);
             transition: 0.2s;
         }
 
@@ -160,7 +164,7 @@ label:focus-visible {
             min-height: 25px;
             font-size: 13px;
             margin-top: 20px;
-            color: var(--jordy);
+            color: var(--blue);
         }
 
         /* =====================================
@@ -171,7 +175,7 @@ label:focus-visible {
             display: none;
             position: fixed;
             inset: 0;
-            background: var(--oxford);
+            background: var(--lavender);
             z-index: 10;
             justify-content: center;
             align-items: center;
@@ -186,17 +190,17 @@ label:focus-visible {
         .success-content h1 {
             font-size: 28px;
             font-weight: normal;
-            color: var(--jordy);
+            color: var(--oxford);
             margin: 20px 0;
         }
 
         .success-content p {
-            color: var(--lavender);
+            color: var(--space);
         }
 
         .check {
             font-size: 65px;
-            color: var(--jordy);
+            color: var(--blue);
             animation: heartbeat 1.3s infinite;
         }
 
@@ -230,13 +234,13 @@ label:focus-visible {
             line-height: 1.3;
             letter-spacing: 1px;
 
-            color: var(--jordy);
+            color: var(--blue);
 
-            -webkit-text-stroke: 1px var(--lavender);
+            -webkit-text-stroke: 1px var(--white);
 
             text-shadow:
-                3px 3px 0 var(--blue),
-                6px 6px 0 var(--oxford);
+                3px 3px 0 var(--jordy),
+                6px 6px 0 #19233822;
 
             margin-bottom: 20px;
         }
@@ -245,7 +249,7 @@ label:focus-visible {
 
         .birthday-subtitle {
             font-family: Georgia, serif;
-            color: var(--lavender);
+            color: var(--space);
             font-size: 16px;
             line-height: 1.8;
         }
@@ -261,19 +265,19 @@ label:focus-visible {
         }
 
         .menu-card {
-            background: var(--space);
-            border: 1px solid #8FB3E244;
+            background: var(--white);
+            border: 1px solid #8FB3E288;
             border-radius: 20px;
             padding: 32px 18px;
             text-align: center;
-            color: var(--lavender);
-            box-shadow: 0 8px 25px #10182755;
+            color: var(--oxford);
+            box-shadow: 0 8px 25px #19233812;
             transition: 0.3s;
         }
 
         .menu-icon {
             font-size: 42px;
-            color: var(--jordy);
+            color: var(--blue);
             margin-bottom: 18px;
         }
 
@@ -281,12 +285,12 @@ label:focus-visible {
             font-size: 19px;
             font-weight: normal;
             margin-bottom: 12px;
-            color: var(--lavender);
+            color: var(--oxford);
         }
 
         .menu-card p {
             font-size: 13px;
-            color: var(--jordy);
+            color: var(--space);
             line-height: 1.7;
         }
 
@@ -296,20 +300,20 @@ label:focus-visible {
 
         .section {
             display: none;
-            background: var(--space);
+            background: var(--white);
             padding: 32px;
             border-radius: 22px;
             margin-top: 25px;
 
-            border: 1px solid #8FB3E244;
+            border: 1px solid #8FB3E288;
 
-            box-shadow: 0 10px 30px #10182755;
+            box-shadow: 0 10px 30px #19233812;
 
             animation: appear 0.5s ease;
         }
 
         .section h2 {
-            color: var(--jordy);
+            color: var(--blue);
             font-size: 27px;
             font-weight: normal;
             text-align: center;
@@ -318,7 +322,7 @@ label:focus-visible {
 
         .section-description {
             text-align: center;
-            color: var(--lavender);
+            color: var(--space);
             font-size: 14px;
             margin-bottom: 28px;
             line-height: 1.8;
@@ -329,9 +333,9 @@ label:focus-visible {
         ===================================== */
 
         .back-button {
-            background: var(--blue);
-            border: 1px solid #8FB3E244;
-            color: var(--lavender);
+            background: var(--soft-blue);
+            border: 1px solid var(--jordy);
+            color: var(--oxford);
             padding: 11px 19px;
             border-radius: 10px;
             margin-bottom: 25px;
@@ -348,11 +352,11 @@ label:focus-visible {
             margin: 0 auto 28px;
 
             background: var(--blue);
-            color: var(--lavender);
+            color: var(--white);
 
             padding: 13px 22px;
             border-radius: 11px;
-            border: 1px solid #8FB3E255;
+            border: 1px solid var(--blue);
 
             font-size: 14px;
             transition: 0.25s;
@@ -369,10 +373,10 @@ label:focus-visible {
         }
 
         .photo-card {
-            background: var(--blue);
+            background: var(--soft-blue);
             padding: 11px;
             border-radius: 14px;
-            border: 1px solid #8FB3E233;
+            border: 1px solid #8FB3E288;
             overflow: hidden;
         }
 
@@ -387,14 +391,14 @@ label:focus-visible {
         .photo-card p {
             text-align: center;
             font-size: 12px;
-            color: var(--lavender);
+            color: var(--oxford);
             padding: 10px 3px 3px;
             overflow-wrap: anywhere;
         }
 
         .empty-gallery {
             text-align: center;
-            color: var(--jordy);
+            color: var(--blue);
             padding: 35px 10px;
             grid-column: 1 / -1;
             line-height: 2;
@@ -414,7 +418,7 @@ label:focus-visible {
             color: var(--oxford);
             font-size: 16px;
 
-            box-shadow: 0 8px 25px #10182733;
+            box-shadow: 0 8px 25px #19233812;
         }
 
         .letter-paper h3 {
@@ -444,7 +448,7 @@ label:focus-visible {
             text-align: center;
             padding: 15px;
             line-height: 2.1;
-            color: var(--lavender);
+            color: var(--oxford);
             font-size: 16px;
         }
 
@@ -453,8 +457,8 @@ label:focus-visible {
         }
 
         .music-box {
-            background: var(--blue);
-            border: 1px solid #8FB3E244;
+            background: var(--soft-blue);
+            border: 1px solid #8FB3E288;
             border-radius: 17px;
             padding: 22px;
             margin-top: 28px;
@@ -463,7 +467,7 @@ label:focus-visible {
 
         .music-box h3 {
             font-weight: normal;
-            color: var(--lavender);
+            color: var(--oxford);
             margin-bottom: 18px;
             font-size: 19px;
         }
@@ -476,7 +480,7 @@ label:focus-visible {
         }
 
         .music-placeholder {
-            color: var(--lavender);
+            color: var(--space);
             font-size: 13px;
             line-height: 1.9;
         }
@@ -489,7 +493,7 @@ label:focus-visible {
             text-align: center;
             margin-top: 45px;
             padding-bottom: 15px;
-            color: var(--jordy);
+            color: var(--blue);
             font-size: 13px;
         }
 
@@ -540,16 +544,16 @@ label:focus-visible {
             color: var(--oxford);
             transform: translateY(-3px);
 
-            box-shadow: 0 6px 18px #8FB3E255;
+            box-shadow: 0 6px 18px #31487A22;
         }
 
         .menu-card:hover {
-            background: var(--blue);
+            background: var(--soft-blue);
             transform: translateY(-7px) scale(1.02);
 
-            border-color: var(--jordy);
+            border-color: var(--blue);
 
-            box-shadow: 0 15px 30px #10182788;
+            box-shadow: 0 15px 30px #19233822;
         }
 
         .upload-button:hover {
@@ -557,13 +561,13 @@ label:focus-visible {
             color: var(--oxford);
             transform: translateY(-3px);
 
-            box-shadow: 0 6px 18px #8FB3E255;
+            box-shadow: 0 6px 18px #31487A22;
         }
 
         button:active,
         .upload-button:active {
             transform: scale(0.94);
-            box-shadow: 0 2px 8px #10182766;
+            box-shadow: 0 2px 8px #19233822;
         }
 
         /* =====================================
@@ -1185,3 +1189,4 @@ label:focus-visible {
 
 </body>
 </html>
+
